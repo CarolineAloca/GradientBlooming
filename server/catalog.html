@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>My catalog</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fafafa;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #222;
+    }
+
+    .actions {
+      margin-bottom: 20px;
+    }
+
+    button {
+      background: #2ecc71;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.2s ease;
+    }
+
+    button:hover {
+      background: #27ae60;
+    }
+
+    .clear-btn {
+      background: #e74c3c;
+      margin-left: 10px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 10px 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.01);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .remove-btn {
+      background: #e84393;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .remove-btn:hover {
+      background: #d63073;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>My catalog</h1>
+
+  <div class="actions">
+    <button id="refresh-btn">Refresh</button>
+    <button id="clear-btn" class="clear-btn">Clear</button>
+  </div>
+
+  <div id="cards-container"></div>
+
+  <script>
+    const container = document.getElementById('cards-container');
+
+    function carregarFavoritos() {
+      container.innerHTML = '';
+
+      const favoritos = JSON.parse(localStorage.getItem('favoritos')) || [];
+
+      if (favoritos.length === 0) {
+        container.innerHTML = '<p>No favorite plants yet</p>';
+        return;
+      }
+
+      favoritos.forEach(fav => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+        <h2>${fav.name}</h2>
+        <p><b>Status:</b> ${fav.status}</p>
+        <p>${fav.description}</p>
+        <button class="remove-btn">Delete</button>
+`;
+
+
+        const removeBtn = card.querySelector('.remove-btn');
+        removeBtn.addEventListener('click', () => {
+          removerFavorito(fav.name);
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    function removerFavorito(nome) {
+      let favoritos = JSON.parse(localStorage.getItem('favoritos')) || [];
+      favoritos = favoritos.filter(f => f.name !== nome);
+      localStorage.setItem('favoritos', JSON.stringify(favoritos));
+      carregarFavoritos();
+    }
+
+    document.getElementById('refresh-btn').addEventListener('click', carregarFavoritos);
+
+    document.getElementById('clear-btn').addEventListener('click', () => {
+      if (confirm("Are you sure you want to clear all bookmarks?")) {
+        localStorage.removeItem('favoritos');
+        carregarFavoritos();
+      }
+    });
+
+    carregarFavoritos();
+  </script>
+</body>
+
+</html>

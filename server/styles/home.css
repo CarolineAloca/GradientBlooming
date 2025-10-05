@@ -1,0 +1,62 @@
+:root {
+  --text-color: #595959;
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+.header {
+  background: linear-gradient(0.25turn, #2C4857, #10572D);
+  color: white;
+  justify-content: center;
+  place-items: center;
+  display: flex;
+  padding-top: 1%;
+  padding-bottom: 1%;
+  gap: 35%;
+  flex-wrap: wrap;
+  font-family: 'Roboto';
+}
+
+.box-monitor {
+  max-width: 50%;
+  justify-content: center;
+  place-items: center;
+  flex-wrap: wrap;
+  padding: 5%;
+}
+
+.container {
+  display: flex;
+  flex-wrap: nowrap;
+  width: 30%;
+  padding-left: 5%;
+  box-sizing: border-box;
+  gap: 200px;
+}
+
+.box-explore,
+.box-data {
+  flex: 1;
+  padding-left: 5%;
+  box-sizing: border-box;
+  border-radius: 8px;
+}
+
+.box-explore {
+}
+
+.box-data {
+}
+
+
+.box-about {
+  max-width: 50%;
+  justify-content: center;
+  place-items: center;
+  flex-wrap: wrap;
+  padding: 5%;
+}

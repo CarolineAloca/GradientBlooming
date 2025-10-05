@@ -1,0 +1,81 @@
+:root {
+  --text-color: #595959;
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+.header {
+  background: linear-gradient(0.25turn, #2C4857, #10572D);
+  color: white;
+  justify-content: center;
+  place-items: center;
+  display: flex;
+  padding-top: 1%;
+  padding-bottom: 1%;
+  gap: 25%;
+  flex-wrap: wrap;
+  font-family: 'Roboto';
+}
+
+h1 {
+  font-family: 'Roboto Flex', sans-serif;
+  color: var(--text-color);
+  font-weight:700;
+  padding-left: 10%;
+  padding-top: 5%;
+}
+
+h2 {
+  font-family: 'Roboto Flex', sans-serif;
+  color: var(--text-color);
+  font-weight:400;
+    padding-left: 10%;
+}
+
+.box-container {
+  justify-content: center;
+  place-items: center;
+  display: flex;
+  padding-top: 3%;
+  display: flex;
+  gap: 2%;
+  flex-wrap: wrap;
+
+.box-scientist {
+  max-width: 30%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.box-scientist:hover {
+  transform: scale(1.05);
+  transition: all 0.5s ease;
+}
+
+.box-farmer {
+  max-width: 30%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.box-farmer:hover {
+  max-width: 30%;
+  transform: scale(1.05);
+  transition: all 0.5s ease;
+}
+
+.box-public {
+  max-width: 30%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.box-public:hover {
+  max-width: 30%;
+  transform: scale(1.05);
+  transition: all 0.5s ease;
+}
+
+
+}
